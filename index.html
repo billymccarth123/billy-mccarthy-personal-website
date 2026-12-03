@@ -1,81 +1,93 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Billy McCarthy</title>
-  <meta name="description" content="Billy McCarthy: Dublin. Economics at Trinity. Founder of Otto. The whole story, as a timeline." />
-  <meta property="og:title" content="Billy McCarthy" />
-  <meta property="og:description" content="Setbacks, a comeback, and a lot of building. The whole story as a timeline." />
-  <meta name="theme-color" content="#0b0b0f" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+  <title>Billy McCarthy · Edition 2006</title>
+  <meta name="description" content="Billy McCarthy. Made in Dublin, 2006. Economics at Trinity, founder of Otto. The full story, presented as a collection." />
+  <meta property="og:title" content="Billy McCarthy · Edition 2006" />
+  <meta property="og:description" content="Made in Dublin. Setbacks, a comeback, and three ventures. The full story, presented as a collection." />
+  <meta name="theme-color" content="#f2ede3" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%230e0d0b'/><text x='32' y='45' font-family='Georgia,serif' font-size='34' font-style='italic' fill='%23c9a86a' text-anchor='middle'>B</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <script>
-    // Apply saved theme before paint to avoid a flash
-    try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
-  </script>
 </head>
 <body>
-  <!-- Progress bar with age -->
-  <div class="progress" aria-hidden="true">
-    <div class="progress__bar" id="progressBar"></div>
-  </div>
-  <div class="agepill" id="agePill" aria-live="off">
-    <span class="agepill__label">AGE</span>
-    <span class="agepill__age" id="ageValue">0</span>
-    <span class="agepill__year" id="ageYear">2006</span>
-  </div>
-
-  <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark mode">
-    <span class="theme-toggle__icon" aria-hidden="true"></span>
-  </button>
-
-  <!-- HERO -->
-  <header class="hero" id="top">
-    <div class="hero__glow" aria-hidden="true"></div>
-    <div class="hero__inner">
-      <p class="hero__eyebrow mono"><span class="dot"></span> Dublin · est. 2006</p>
-      <h1 class="hero__name" id="heroName">Billy McCarthy</h1>
-      <p class="hero__type">
-        <span id="typewriter"></span><span class="caret" aria-hidden="true"></span>
-      </p>
-      <p class="hero__intro" id="heroIntro"></p>
-      <a class="hero__cta" href="#timeline">
-        Start the story <span aria-hidden="true">↓</span>
-      </a>
-    </div>
-    <div class="hero__scroll mono" aria-hidden="true">scroll</div>
+  <header class="nav" id="top">
+    <a class="nav__mark" href="#top" aria-label="Back to top">B<i>.</i>McC</a>
+    <nav class="nav__links caps" aria-label="Sections">
+      <a class="wipe" href="#specs">Specifications</a>
+      <a class="wipe" href="#timeline">The Collection</a>
+      <a class="wipe" href="#now">Latest Release</a>
+    </nav>
+    <a class="nav__right caps wipe" href="#now">Say hello</a>
+    <div class="progress" aria-hidden="true"><div class="progress__bar" id="progressBar"></div></div>
   </header>
 
-  <!-- STATS -->
-  <section class="stats" id="stats" aria-label="Quick stats"></section>
+  <main>
+    <section class="hero" aria-label="Introduction">
+      <p class="hero__over caps">Made in Dublin</p>
+      <h1 class="hero__name" id="heroName">Billy McCarthy</h1>
+      <div class="hero__side">
+        <dl class="spec" id="heroSpec"></dl>
+        <p class="hero__avail">Also available as
+          <strong><span id="typewriter"></span><span class="caret" aria-hidden="true"></span></strong>
+        </p>
+      </div>
+      <div class="hero__foot">
+        <p class="hero__intro" id="heroIntro"></p>
+        <a class="btn" href="#timeline">
+          <span class="btn__text"><span>Discover the collection</span><span aria-hidden="true">Discover the collection</span></span>
+          <span class="arrow" aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
 
-  <!-- FILTERS -->
-  <nav class="filters" id="filters" aria-label="Filter timeline by tag"></nav>
+    <section class="specs" id="specs" aria-labelledby="specs-title">
+      <div class="specs__head">
+        <h2 id="specs-title">Specifications</h2>
+      </div>
+      <div class="specs__list" id="stats"></div>
+    </section>
 
-  <!-- TIMELINE -->
-  <main class="timeline" id="timeline"></main>
-
-  <!-- NOW -->
-  <section class="now" id="now">
-    <div class="now__inner">
-      <p class="mono now__kicker">December 2026 · Now</p>
-      <h2 class="now__headline" id="nowHeadline"></h2>
-      <p class="now__body" id="nowBody"></p>
-      <div class="now__links" id="nowLinks"></div>
+    <div class="collection">
+      <nav class="filters" id="filters" aria-label="Filter the collection"></nav>
+      <div class="timeline" id="timeline"></div>
     </div>
-  </section>
+
+    <section class="now" id="now" aria-labelledby="now-title">
+      <div class="now__grid">
+        <p class="now__kicker caps"><span>The latest release</span><span>December 2026</span></p>
+        <h2 class="now__headline" id="now-title"></h2>
+        <div class="now__aside"><p class="now__body" id="nowBody"></p></div>
+        <div class="now__links" id="nowLinks"></div>
+      </div>
+    </section>
+  </main>
 
   <footer class="footer">
-    <p class="mono">Made in Dublin. Fuelled by <button class="egg" id="egg" aria-label="A suspicious coffee cup">☕</button></p>
-    <p class="mono footer__small">© <span id="year"></span> Billy McCarthy</p>
+    <p class="footer__big">Made in <em>Dublin.</em></p>
+    <div class="footer__row caps">
+      <span>© <span id="year"></span> Billy McCarthy</span>
+      <span>Brewed with <button class="egg" id="egg" aria-label="A suspicious coffee cup">☕</button></span>
+      <a class="wipe" href="#top">Back to top ↑</a>
+    </div>
   </footer>
 
-  <button class="ff" id="ffButton" aria-label="Fast forward to now">
-    <span class="ff__icon" aria-hidden="true">⏩</span><span class="ff__text">Fast forward to now</span>
+  <div class="tag-swing" id="agePill" aria-hidden="true">
+    <span class="tag-swing__string"></span>
+    <div class="tag-swing__card" id="tagCard">
+      <span class="tag-swing__label">AGE</span>
+      <span class="tag-swing__age" id="ageValue">0</span>
+      <span class="tag-swing__year" id="ageYear">2006</span>
+    </div>
+  </div>
+
+  <button class="ff btn" id="ffButton" aria-label="Skip to now">
+    <span class="btn__text"><span class="ff__text">Skip to now</span><span class="ff__text" aria-hidden="true">Skip to now</span></span>
+    <span class="arrow ff__icon" aria-hidden="true">→</span>
   </button>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

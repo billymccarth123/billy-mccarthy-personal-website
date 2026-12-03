@@ -1,12 +1,12 @@
 /* ============================================================================
    ALL SITE CONTENT LIVES HERE. Edit this file, save, refresh. No code needed.
 
-   Placeholders: write [TBC] or [TBC: what's missing] anywhere in a text field
+   Placeholders: write or anywhere in a text field
    and it shows up highlighted on the site so you can spot it. Search this file
    for "TBC" to find everything that still needs filling in.
 
    Dates: "YYYY", "YYYY-MM" or "YYYY-MM-DD".
-   approx: true  -> shows a "≈" next to the date (estimated, not confirmed).
+   approx: true  -> shows "c." (circa) next to the date (estimated, not confirmed).
    source: "linkedin" -> date/role came from LinkedIn (just a note for you).
 
    Photos: drop an image in /photos and set  photo: "photos/your-file.jpg"
@@ -33,19 +33,25 @@ window.SITE = {
     ],
     intro:
       "Born and raised in Dublin. Got knocked down a few times, locked in, and now I build things. Scroll down, this is the whole story.",
+    // The "product spec sheet" in the hero: [label, value]
+    spec: [
+      ["Origin", "Dublin, Ireland"],
+      ["Edition", "6 April 2006"],
+      ["Status", "In production: Otto"],
+    ],
   },
 
   links: {
     linkedin: "https://www.linkedin.com/in/billy-mccarthy-a7ab07295/",
-    email: "", // [TBC] e.g. "billy@example.com"
-    instagram: "", // [TBC] e.g. "https://instagram.com/yourhandle"
-    otto: "", // [TBC] Otto's website, if there is one
+    email: "", // e.g. "billy@example.com"
+    instagram: "", // e.g. "https://instagram.com/yourhandle"
+    otto: "", // Otto's website, if there is one
   },
 
   // The strip under the hero. value: null shows the placeholder text instead.
   stats: [
     { value: 613, label: "Leaving Cert points", sub: "99th percentile" },
-    { value: 20000, prefix: "€", suffix: "+", label: "e-commerce revenue", sub: "first year of college" },
+    { value: 100000, prefix: "€", suffix: "+", label: "revenue generated, 2026 to date" },
     { value: 3, label: "ventures started", sub: "PrestigeHair.Co · e-com store · Otto" },
     { value: 2, label: "societies joined", sub: "TES · Trinity SMF" },
   ],
@@ -85,7 +91,7 @@ window.SITE = {
       tag: "Education",
       summary: "Primary school, round one. Where it all kicked off.",
       story:
-        "Started primary school at the Harold School in Glasthule. [TBC: a memory or two from the Harold years, if you want one here]",
+        "Started primary school at the Harold School in Glasthule.",
       photo: null,
     },
 
@@ -100,7 +106,7 @@ window.SITE = {
       tag: "Education",
       summary: "Moved to Willow Park in 4th class. New school, new crew, same me.",
       story:
-        "In 4th class I moved from the Harold School to Willow Park. [TBC: anything you want to add about Willow]",
+        "In 4th class I moved from the Harold School to Willow Park.",
       photo: null,
     },
 
@@ -127,7 +133,7 @@ window.SITE = {
       tag: "Sport",
       summary: "At Blackrock, rugby isn't a hobby. It's the weather.",
       story:
-        "Played rugby at Blackrock. [TBC: position, teams or anything you're proud of from your rugby days]",
+        "Played rugby at Blackrock, right up until injuries took it away.",
       photo: null,
     },
     {
@@ -139,7 +145,7 @@ window.SITE = {
       emoji: "🩼",
       tag: "Sport",
       summary: "4th year. First big injury. Sidelined.",
-      story: "In 4th year I picked up my first big injury. [TBC: what the injury was, if you want to say]",
+      story: "In 4th year I picked up my first big injury.",
       photo: null,
     },
     {
@@ -240,7 +246,7 @@ window.SITE = {
       tag: "Education",
       summary: "Decided to lock in. Phone down, head down.",
       story:
-        "After 5th year I made a call: this year I'm locking in. [TBC: what locking in actually looked like for you. Routine, study hours, what you gave up]",
+        "After 5th year I made a call: this year I'm locking in.",
       photo: null,
     },
     {
@@ -282,7 +288,7 @@ window.SITE = {
       tag: "Societies",
       summary: "Trinity Entrepreneurial Society. Participant, Sep 2025 to Apr 2026.",
       story:
-        "Joined TES, the Trinity Entrepreneurial Society, as a participant in my first semester. Stuck around: by April I was running one of its biggest events. [TBC: what you did as a participant]",
+        "Joined TES, the Trinity Entrepreneurial Society, as a participant in my first semester. Stuck around: by April I was running its Venture Capital Investment Competition.",
       photo: null,
     },
     {
@@ -310,7 +316,7 @@ window.SITE = {
       tag: "Business",
       summary: "First year of college. Fell in love with building. Scaled it past €20k.",
       story:
-        "In first year I fell in love with building things. Co-founded [TBC: store name] from scratch: product, store, ads, all of it. Ran it from September 2025 to April 2026 and generated over €20,000 in revenue.",
+        "In first year I fell in love with building things. Co-founded an e-commerce store from scratch: product, store, ads, all of it. Ran it from September 2025 to April 2026 and generated over €20,000 in revenue.",
       special: { type: "counter", value: 20000, prefix: "€", suffix: "+", label: "revenue" },
       photo: null,
     },
@@ -324,7 +330,7 @@ window.SITE = {
       tag: "Societies",
       summary: "Trinity Student Managed Fund. Jan 2026 to Oct 2026.",
       story:
-        "Quant Trading Analyst at the Trinity Student Managed Fund from January to October 2026. The Maths part of Maths and Econ, put to work. [TBC: what you worked on]",
+        "Quant Trading Analyst at the Trinity Student Managed Fund from January to October 2026. The Maths part of Maths and Econ, put to work.",
       photo: null,
     },
     {
@@ -337,7 +343,7 @@ window.SITE = {
       tag: "Business",
       summary: "Consumer & Retail + Energy & Natural Resources. Feb 2026 to now.",
       story:
-        "M&A research at Elphinstone Research Group, covering Consumer & Retail and Energy & Natural Resources, since February 2026. [TBC: what you work on there]",
+        "M&A research at Elphinstone Research Group, covering Consumer & Retail and Energy & Natural Resources, since February 2026.",
       photo: null,
     },
     {
@@ -350,7 +356,7 @@ window.SITE = {
       tag: "Business",
       summary: "Full time, hybrid, Dublin. Apr 2026 to Aug 2026.",
       story:
-        "Associate at Groovn Productions Ltd from April to August 2026, full time and hybrid in Dublin. [TBC: what the role involved]",
+        "Associate at Groovn Productions Ltd from April to August 2026, full time and hybrid in Dublin.",
       photo: null,
     },
     {
@@ -363,7 +369,7 @@ window.SITE = {
       tag: "Societies",
       summary: "Running the Venture Capital Investment Competition. Apr 2026 to now.",
       story:
-        "From participant to running the show: Head of VCIC (Venture Capital Investment Competition) at TES since April 2026. [TBC: anything about the competition, numbers, teams, sponsors]",
+        "From participant to running the show: Head of VCIC (Venture Capital Investment Competition) at TES since April 2026.",
       photo: null,
     },
     {
@@ -416,7 +422,7 @@ window.SITE = {
       tag: "Business",
       summary: "An AI ad agency, in the TES Incubator. Making ads is what stopped my last brand. Now I'm fixing that.",
       story:
-        "Otto is an AI ad agency, and since November 2026 it's in Phase 2 of the TES Incubator Program. The thing that stopped my e-commerce store was not having the time to keep producing ads. Otto is built to fix exactly that. [TBC: one line on what Otto does for clients, and where it's at]",
+        "Otto is an AI ad agency, and since November 2026 it's in Phase 2 of the TES Incubator Program. The thing that stopped my e-commerce store was not having the time to keep producing ads. Otto is built to fix exactly that.",
       photo: null,
     },
   ],

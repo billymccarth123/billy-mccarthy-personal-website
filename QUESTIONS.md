@@ -1,6 +1,6 @@
 # Questions before this goes live
 
-Everything below shows on the site as a striped **TBC** chip, or as a **≈** next to a date. Answer whatever you can and I'll update `data.js` (or edit it yourself: search for `TBC` and `approx: true`).
+Everything below shows on the site as an underlined **TBC**, or as **c.** (circa) next to a date. Answer whatever you can and I'll update `data.js` (or edit it yourself: search for `TBC` and `approx: true`).
 
 ## 1. Assumptions I made: please confirm or correct
 
@@ -9,8 +9,9 @@ Everything below shows on the site as a striped **TBC** chip, or as a **≈** ne
 3. **The e-commerce store and PrestigeHair.Co are different ventures.** LinkedIn lists them separately (PrestigeHair Feb 2024 to Oct 2025, Founder; e-com store Sep 2025 to Apr 2026, Co-Founder). So "ventures started" = **3** (PrestigeHair.Co, e-com store, Otto). Correct?
 4. **Societies joined = 2** (TES and the Trinity Student Managed Fund). Should Elphinstone Research Group count as a society? Any others, like a sports club or a rugby team at Trinity?
 5. **The switch to Single Honours Economics was September 2026** (start of 2nd year). That's an estimate.
+6. **€100,000+ revenue generated, 2026 to date.** Which venture or ventures is this from (Otto, PrestigeHair.Co, the e-commerce store, a mix)? It's shown in Specifications as "revenue generated, 2026 to date", without naming a source. If it's Otto, I'll add it to the Otto entry and the Now section too.
 
-## 2. Dates that are estimates (shown with ≈)
+## 2. Dates that are estimates (shown with "c.")
 
 | Entry | Estimate | Why |
 |---|---|---|

@@ -17,10 +17,12 @@ Everything is in **`data.js`**: hero lines, stats, chapters and colours, every t
 
 - **Add an entry:** copy any `{ ... }` block in `entries`, change the fields, and keep it in date order inside its chapter.
 - **Tags:** `Life`, `Education`, `Sport`, `Business` or `Societies`. These drive the filter buttons.
-- **Dates:** `"2024"`, `"2024-09"` or `"2024-09-01"`. Add `approx: true` to show a `≈`.
-- **Placeholders:** write `[TBC]` or `[TBC: note]` in any text. It shows on the page as a striped chip, so nothing unfinished slips through.
+- **Dates:** `"2024"`, `"2024-09"` or `"2024-09-01"`. Add `approx: true` to show "c." (circa).
+- **Placeholders:** write `[TBC]` or `[TBC: note]` in any text. It shows on the page in the accent colour with a dashed underline, so nothing unfinished slips through.
 - **Counters:** `special: { type: "counter", value: 613, label: "points", confetti: true }`.
-- **Chapter colours:** `chapters[].mood.accent` and `accent2`.
+- **Chapter colourway:** `chapters[].mood.accent` sets the small swatch on each chapter heading.
+- **Hero spec sheet:** `person.spec` is a list of `[label, value]` pairs.
+- **Theme:** the site is light mode only. To bring back dark, change `data-theme="light"` to `"dark"` in `index.html`.
 
 ## Add photos
 
