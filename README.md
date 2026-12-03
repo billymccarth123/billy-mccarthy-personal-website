@@ -9,7 +9,7 @@ cd "PERSONAL WEBSITE"
 npm start
 ```
 
-Then open http://localhost:3000. (Needs Node, which you already have. Opening `index.html` directly also works.)
+Then open http://localhost:3000. (Needs Node, which you already have. Opening `index.html` directly also works. The preview server in `tools/` is local only and is not deployed.)
 
 ## Edit the content
 

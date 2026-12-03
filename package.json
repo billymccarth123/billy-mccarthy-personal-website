@@ -4,6 +4,6 @@
   "private": true,
   "description": "Billy McCarthy: life story as an interactive timeline",
   "scripts": {
-    "start": "node server.js"
+    "start": "node tools/serve.js"
   }
 }
