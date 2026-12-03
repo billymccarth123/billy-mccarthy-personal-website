@@ -43,7 +43,7 @@ window.SITE = {
 
   links: {
     linkedin: "https://www.linkedin.com/in/billy-mccarthy-a7ab07295/",
-    email: "", // e.g. "billy@example.com"
+    email: "mccartwi@tcd.ie",
     instagram: "", // e.g. "https://instagram.com/yourhandle"
     otto: "", // Otto's website, if there is one
   },
