@@ -347,19 +347,6 @@ window.SITE = {
       photo: null,
     },
     {
-      id: "groovn",
-      chapter: "building",
-      date: "2026-04",
-      source: "linkedin",
-      title: "Associate, Groovn Productions",
-      emoji: "🎛️",
-      tag: "Business",
-      summary: "Full time, hybrid, Dublin. Apr 2026 to Aug 2026.",
-      story:
-        "Associate at Groovn Productions Ltd from April to August 2026, full time and hybrid in Dublin.",
-      photo: null,
-    },
-    {
       id: "vcic",
       chapter: "building",
       date: "2026-04",
