@@ -420,4 +420,68 @@ window.SITE = {
     body:
       "Otto is an AI ad agency, currently in Phase 2 of the TES Incubator. I'm studying Economics at Trinity and building Otto alongside it. If you run a brand and making ads is eating your time, I've been there. Let's talk.",
   },
+
+  // "Why you should hire me": the pitch deck at the end of the page.
+  // Slide types: cover, statement, numbers, columns, story, ask. Every claim here is on the CV or the timeline.
+  pitch: [
+    {
+      type: "cover",
+      kicker: "The pitch",
+      title: "Billy <em>McCarthy.</em>",
+      sub: "Economics at Trinity. Founder, operator, promoter. The case for hiring me, in seven slides.",
+    },
+    {
+      type: "statement",
+      kicker: "The short version",
+      title: "I start things, I run things, and I <em>turn things around.</em>",
+      points: [
+        "Founded a hair product brand in 5th year and got it into 3 local barbershops.",
+        "Ran a coffee shop's operations at 18, while still in school.",
+        "Went from failing almost every exam to the top 1% in the Leaving Cert in one year.",
+      ],
+    },
+    {
+      type: "numbers",
+      kicker: "Traction",
+      title: "The numbers so far",
+      items: [
+        { value: "€100k+", label: "revenue generated, 2026 to date" },
+        { value: "€20k+", label: "e-commerce revenue in a single month" },
+        { value: "4 / 6", label: "events sold out over the summer" },
+        { value: "613", label: "Leaving Cert points, 99th percentile" },
+      ],
+    },
+    {
+      type: "columns",
+      kicker: "Range",
+      title: "Finance, operations and sales, <em>already.</em>",
+      columns: [
+        { head: "Finance", items: ["Quant Trading Analyst, Trinity Student Managed Fund", "M&A research at Elphinstone: reports on the L'Oréal and Mitsubishi mergers", "Head of the Venture Capital Investment Competition at TES"] },
+        { head: "Operations", items: ["Operations Manager at Roots Healthfood: staff, suppliers, health and safety", "Balanced running the café with school", "Warehouse shifts at Gablestone Partners"] },
+        { head: "Commercial", items: ["Event promoter for Finalè and Langers Wednesdays", "Landed sponsors: X-Lite, Jack Daniel's, Skiddle, Velo", "Negotiate DJ fees directly with booking managers"] },
+      ],
+    },
+    {
+      type: "story",
+      kicker: "Proof I can turn it around",
+      before: { label: "5th year", value: "Failed almost every exam", note: "Two jobs, a brand and school didn't mix." },
+      after: { label: "6th year", value: "613 points", note: "Phone down, head down. Top 1% in one year." },
+    },
+    {
+      type: "statement",
+      kicker: "Proof I learn from what breaks",
+      title: "My store stalled because I couldn't make ads fast enough. <em>So I'm building the fix.</em>",
+      points: [
+        "Co-founded an e-commerce store and scaled it past €20k using Meta ads, email and SMS flows.",
+        "Paused it when Maths and Economics left no time to make ads.",
+        "Now building Otto, an AI ad agency, in Phase 2 of the TES Incubator.",
+      ],
+    },
+    {
+      type: "ask",
+      kicker: "The ask",
+      title: "Let's <em>talk.</em>",
+      sub: "If you want someone who takes ownership, moves fast and learns on the job, I'd love to hear from you.",
+    },
+  ],
 };

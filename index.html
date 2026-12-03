@@ -22,6 +22,7 @@
       <a class="wipe" href="#specs">Specifications</a>
       <a class="wipe" href="#timeline">The Collection</a>
       <a class="wipe" href="#now">Latest Release</a>
+      <a class="wipe" href="#hire">Why hire me</a>
     </nav>
     <a class="nav__right caps wipe" href="#now">Say hello</a>
     <div class="progress" aria-hidden="true"><div class="progress__bar" id="progressBar"></div></div>
@@ -81,6 +82,26 @@
         <h2 class="now__headline" id="now-title"></h2>
         <div class="now__aside"><p class="now__body" id="nowBody"></p></div>
         <div class="now__links" id="nowLinks"></div>
+      </div>
+    </section>
+    <section class="deck" id="hire" aria-roledescription="carousel" aria-labelledby="hire-title">
+      <div class="deck__head">
+        <p class="caps deck__over">The pitch deck</p>
+        <h2 class="deck__title" id="hire-title">Why you should <em>hire me</em></h2>
+        <div class="deck__controls">
+          <span class="deck__count caps" id="deckCount" aria-live="polite">01 / 07</span>
+          <button class="deck__arrow" id="deckPrev" aria-label="Previous slide">←</button>
+          <button class="deck__arrow" id="deckNext" aria-label="Next slide">→</button>
+          <button class="btn deck__present" id="deckPresent">
+            <span class="btn__text"><span>Present</span><span aria-hidden="true">Present</span></span>
+            <span class="arrow" aria-hidden="true">⤢</span>
+          </button>
+        </div>
+      </div>
+      <div class="deck__stage" id="deckStage">
+        <div class="deck__track" id="deckTrack" tabindex="0" aria-label="Slides. Use the arrow keys to move."></div>
+        <div class="deck__progress" aria-hidden="true"><span id="deckBar"></span></div>
+        <button class="deck__exit caps" id="deckExit" aria-label="Exit presentation">Esc · Exit</button>
       </div>
     </section>
   </main>

@@ -359,6 +359,100 @@
   ].join("");
   $("#year").textContent = new Date().getFullYear();
 
+  /* ---------------------------------------------------------- why hire me: pitch deck */
+  (function pitchDeck() {
+    const slides = S.pitch || [];
+    const track = $("#deckTrack");
+    if (!track || !slides.length) return;
+    const N = slides.length;
+    const L = S.links || {};
+    const n2 = (i) => pad(i + 1) + " / " + pad(N);
+    const title = (t) => t || "";            // titles are authored in data.js and may carry <em>
+    const list = (items, cls) => `<ul class="${cls}">${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+
+    const body = (s) => {
+      switch (s.type) {
+        case "cover":
+          return `<h3>${title(s.title)}</h3><p class="slide__sub">${esc(s.sub)}</p>`;
+        case "statement":
+          return `<h3>${title(s.title)}</h3>${s.points ? `<ol class="slide__points">${s.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}`;
+        case "numbers":
+          return `<h3>${title(s.title)}</h3><div class="slide__nums">${s.items.map((x) => `<div><b>${esc(x.value)}</b><span>${esc(x.label)}</span></div>`).join("")}</div>`;
+        case "columns":
+          return `<h3>${title(s.title)}</h3><div class="slide__cols">${s.columns.map((c) => `<div><h4>${esc(c.head)}</h4>${list(c.items, "")}</div>`).join("")}</div>`;
+        case "story":
+          return `<div class="slide__story">
+            <div class="before"><span>${esc(s.before.label)}</span><b>${esc(s.before.value)}</b><p>${esc(s.before.note)}</p></div>
+            <span class="slide__arrow" aria-hidden="true">→</span>
+            <div class="after"><span>${esc(s.after.label)}</span><b>${esc(s.after.value)}</b><p>${esc(s.after.note)}</p></div>
+          </div>`;
+        case "ask": {
+          const links = [];
+          if (L.email) links.push(`<a class="btn solid" href="mailto:${esc(L.email)}">${slideText("Email me")}<span class="arrow" aria-hidden="true">→</span></a>`);
+          if (L.linkedin) links.push(`<a class="btn" href="${esc(L.linkedin)}" target="_blank" rel="noopener">${slideText("LinkedIn")}<span class="arrow" aria-hidden="true">↗</span></a>`);
+          links.push(`<a class="btn" href="flappy/">${slideText("Play my life")}<span class="arrow" aria-hidden="true">→</span></a>`);
+          return `<h3>${title(s.title)}</h3><p class="slide__sub">${esc(s.sub)}</p><div class="slide__links">${links.join("")}</div>${L.email ? `<p class="slide__sub">${esc(L.email)}</p>` : ""}`;
+        }
+        default:
+          return `<h3>${title(s.title)}</h3>`;
+      }
+    };
+
+    track.innerHTML = slides.map((s, i) => {
+      const dark = s.type === "cover" || s.type === "ask";
+      return `<article class="slide slide--${esc(s.type)}${dark ? " slide--dark" : ""}" role="group" aria-roledescription="slide" aria-label="${n2(i)}">
+        <div class="slide__top caps"><span>${esc(s.kicker || "")}</span><span>${n2(i)}</span></div>
+        <div class="slide__body">${body(s)}</div>
+        <div class="slide__foot caps"><span>Billy McCarthy</span><span>Why you should hire me</span></div>
+        ${s.type === "cover" ? `<span class="slide__mark" aria-hidden="true">B.</span>` : ""}
+      </article>`;
+    }).join("");
+
+    const prev = $("#deckPrev"), next = $("#deckNext"), count = $("#deckCount"), bar = $("#deckBar");
+    const stage = $("#deckStage");
+    let current = 0;
+    const width = () => track.clientWidth + parseFloat(getComputedStyle(track).columnGap || 0);
+    const go = (i) => {
+      current = Math.max(0, Math.min(N - 1, i));
+      track.scrollTo({ left: current * width(), behavior: reduced ? "auto" : "smooth" });
+      sync();
+    };
+    const sync = () => {
+      count.textContent = n2(current);
+      bar.style.width = `${((current + 1) / N) * 100}%`;
+      prev.disabled = current === 0;
+      next.disabled = current === N - 1;
+    };
+    let raf = 0;
+    track.addEventListener("scroll", () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => { current = Math.round(track.scrollLeft / width()); sync(); });
+    }, { passive: true });
+    prev.addEventListener("click", () => go(current - 1));
+    next.addEventListener("click", () => go(current + 1));
+
+    // keyboard: arrows when the deck has focus or is presenting
+    document.addEventListener("keydown", (e) => {
+      const presenting = document.fullscreenElement === stage;
+      if (!presenting && !stage.contains(document.activeElement)) return;
+      if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); go(current + 1); }
+      else if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(current - 1); }
+      else if (e.key === "Home") { e.preventDefault(); go(0); }
+      else if (e.key === "End") { e.preventDefault(); go(N - 1); }
+    });
+
+    // present mode
+    const present = $("#deckPresent");
+    if (!stage.requestFullscreen) present.hidden = true;
+    present.addEventListener("click", async () => {
+      try { await stage.requestFullscreen(); track.focus({ preventScroll: true }); requestAnimationFrame(() => go(current)); } catch (e) { /* not allowed */ }
+    });
+    $("#deckExit").addEventListener("click", () => document.exitFullscreen && document.exitFullscreen());
+    document.addEventListener("fullscreenchange", () => requestAnimationFrame(() => go(current)));
+    window.addEventListener("resize", () => go(current));
+    sync();
+  })();
+
   /* ---------------------------------------------------------- confetti (gold leaf) */
   const canvas = $("#confetti");
   const ctx = canvas.getContext("2d");
