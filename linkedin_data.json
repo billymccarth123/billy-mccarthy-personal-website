@@ -1,0 +1,48 @@
+{
+  "source": "Screenshots of the LinkedIn profile supplied by Billy on 2026-12-03 (the browser scrape hit LinkedIn's sign-in wall). Only what was visible in the screenshots is recorded here.",
+  "profile_url": "https://www.linkedin.com/in/billy-mccarthy-a7ab07295/",
+  "name": "Billy (William) McCarthy",
+  "headline": "Incubator Programm at TES - Trinity Entrepreneurial Society",
+  "location": "Dublin, County Dublin, Ireland",
+  "connections": "500+",
+  "open_to_volunteer_causes": ["Animal Welfare", "Disaster and Humanitarian Relief (truncated in screenshot)"],
+  "experience": [
+    {
+      "organisation": "TES - Trinity Entrepreneurial Society",
+      "total_duration": "1 yr 4 mos",
+      "roles": [
+        { "title": "Incubator Program (Phase 2)", "start": "2026-11", "end": "Present", "description": "Building Otto" },
+        { "title": "Head of VCIC (Venture Capital Investment Competition)", "start": "2026-04", "end": "Present" },
+        { "title": "Participant", "start": "2025-09", "end": "2026-04", "location": "Dublin, County Dublin, Ireland" }
+      ]
+    },
+    { "organisation": "Finalè and Langers Wednesdays", "title": "Event Promoter", "start": "2026-05", "end": "Present" },
+    { "organisation": "Elphinstone Research Group", "title": "M&A Research: Consumer & Retail + Energy & Natural Resources", "start": "2026-02", "end": "Present" },
+    { "organisation": "Trinity Student Managed Fund", "title": "Quant Trading Analyst", "start": "2026-01", "end": "2026-10" },
+    {
+      "organisation": "Roots Healthfood",
+      "employment_type": "Part-time",
+      "total_duration": "3 yrs 5 mos",
+      "roles": [
+        { "title": "Operations Manager", "start": "2024-04", "end": "2026-09", "location": "Dublin, County Dublin, Ireland" },
+        { "title": "Food Server", "start": "2023-05", "end": "2024-04", "location": "Monkstown, Dublin", "workplace": "On-site" }
+      ]
+    },
+    { "organisation": "Groovn Productions Ltd", "title": "Associate", "employment_type": "Full-time", "start": "2026-04", "end": "2026-08", "location": "Dublin, County Dublin, Ireland", "workplace": "Hybrid" },
+    { "organisation": "Self-employed", "title": "Mathematics & Economics Tutor", "employment_type": "Self-employed", "start": "2025-10", "end": "2026-07" },
+    { "organisation": "Ecommerce store founder", "title": "Co-Founder", "start": "2025-09", "end": "2026-04", "description": "Generated over €20,000 in revenue" },
+    { "organisation": "PrestigeHair.Co", "title": "Founder", "employment_type": "Self-employed", "start": "2024-02", "end": "2025-10", "location": "Dublin, County Dublin, Ireland", "workplace": "On-site", "description": "Founded PrestigeHair.Co, a Dublin-based business specializing in premium hair styling products." },
+    { "organisation": "Gablestone Partners", "title": "Warehouse Laborer", "employment_type": "Part-time", "start": "2022-10", "end": "2024-04", "location": "Sandyford, Dún Laoghaire-Rathdown, Ireland", "workplace": "On-site" }
+  ],
+  "education": [
+    { "school": "Trinity College Dublin", "degree": null, "start": null, "end": null, "note": "Only the name appeared (profile header). Degree and dates not in screenshots." }
+  ],
+  "licences_and_certifications": null,
+  "projects": null,
+  "volunteering": null,
+  "honours_and_awards": null,
+  "skills": null,
+  "organisations": null,
+  "courses": null,
+  "_not_captured": "Education details, skills, certifications, projects, volunteering, honours/awards, organisations and courses were not in the screenshots. null = not seen, not necessarily empty."
+}

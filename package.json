@@ -1,0 +1,9 @@
+{
+  "name": "billy-mccarthy-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Billy McCarthy: life story as an interactive timeline",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
