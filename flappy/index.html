@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Play my life · Flappy Billy</title>
+  <meta name="description" content="Fly through Billy McCarthy's life, from the day he was born in Dublin to now. Every pillar is a real milestone." />
+  <meta name="theme-color" content="#0a0e1f" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230a0e1f'/><path d='M12 30l-7-4 1 8 6 1z' fill='%23b08c4a'/><circle cx='30' cy='33' r='17' fill='%23e2c48a'/><ellipse cx='33' cy='40' rx='10' ry='7' fill='%23faf5ea'/><path d='M45 30l12 3-12 4z' fill='%238a2a1c'/><circle cx='38' cy='27' r='5' fill='%23fffaf0'/><circle cx='39.5' cy='27.5' r='2.4' fill='%230a0e1f'/><ellipse cx='22' cy='29' rx='11' ry='6' transform='rotate(-25 22 29)' fill='%23b08c4a'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="fb" id="fb">
+    <canvas class="fb__canvas" id="fbCanvas" tabindex="0"
+      aria-label="Flappy Billy. Press Space, the up arrow, click or tap to fly. P or Escape pauses. M toggles sound."></canvas>
+
+    <!-- HUD -->
+    <div class="fb__hud" id="fbHud">
+      <div class="fb__hud-left">
+        <div class="fb__score" id="fbScore" aria-live="off">0</div>
+        <div class="fb__age" id="fbAgeWrap">Age <strong id="fbAge">0</strong></div>
+      </div>
+      <div class="fb__hud-right">
+        <div class="fb__pill" title="Milestones unlocked"><span class="fb__dot"></span><span id="fbUnlocked">0 / 0</span></div>
+        <div class="fb__pill" title="Best score">Best <strong id="fbBestHud">0</strong></div>
+        <button class="fb__icon" id="fbMute" aria-label="Turn sound on" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-on" d="M3 9v6h4l5 4V5L7 9H3Zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4Zm-2.5-9v2.1a7 7 0 0 1 0 13.8V21a9 9 0 0 0 0-18Z"/><path class="i-off" d="M3 9v6h4l5 4V5L7 9H3Zm12.6.4 1.4-1.4 2.5 2.5L22 8l1.4 1.4L20.9 12l2.5 2.5L22 16l-2.5-2.5L17 16l-1.4-1.5 2.5-2.5-2.5-2.6Z"/></svg>
+        </button>
+        <button class="fb__icon" id="fbPause" aria-label="Pause">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Milestone card (slides in at the top, never blocks the play area) -->
+    <div class="fb__card" id="fbCard" role="status" aria-live="polite">
+      <span class="fb__card-meta" id="fbCardMeta"></span>
+      <strong class="fb__card-title" id="fbCardTitle"></strong>
+      <span class="fb__card-line" id="fbCardLine"></span>
+    </div>
+
+    <!-- Start -->
+    <div class="fb__screen fb__screen--start" id="fbStart">
+      <div class="fb__start-top">
+        <h1 class="fb__title">Flappy <span>Billy</span></h1>
+        <p class="fb__sub">Fly through my story, from day one</p>
+      </div>
+      <div class="fb__start-bottom">
+        <p class="fb__prompt">Tap or press Space to start</p>
+        <p class="fb__keys"><kbd>Space</kbd> <kbd>↑</kbd> or tap to fly · <kbd>P</kbd> pause · <kbd>M</kbd> sound</p>
+        <a class="fb__back" href="../" target="_top">← Back to my site</a>
+      </div>
+    </div>
+
+    <!-- Paused -->
+    <div class="fb__screen fb__screen--dim" id="fbPaused" hidden>
+      <div class="fb__panel fb__panel--small">
+        <h2 class="fb__h2">Paused</h2>
+        <button class="fb__btn" id="fbResume">Resume</button>
+        <p class="fb__keys"><kbd>P</kbd> or <kbd>Esc</kbd> to resume</p>
+      </div>
+    </div>
+
+    <!-- Game over -->
+    <div class="fb__screen fb__screen--dim" id="fbOver" hidden>
+      <div class="fb__panel" role="dialog" aria-labelledby="fbOverTitle">
+        <p class="fb__eyebrow">Splashed into the Liffey at age <span id="fbOverAge">0</span></p>
+        <h2 class="fb__h2" id="fbOverTitle">Score <span id="fbFinal">0</span></h2>
+        <div class="fb__stats">
+          <div><span>Best</span><strong id="fbBest">0</strong></div>
+          <div><span>Milestones</span><strong id="fbReached">0 / 0</strong></div>
+        </div>
+        <ol class="fb__list" id="fbList" aria-label="Milestones"></ol>
+        <button class="fb__btn fb__continue" id="fbContinue">
+          <span class="fb__continue-tag">Ad</span>
+          <span>Continue from age <span id="fbContAge">0</span><small>Read my CV for 10 seconds</small></span>
+        </button>
+        <div class="fb__actions">
+          <button class="fb__btn fb__btn--ghost" id="fbRestart">Start over</button>
+          <button class="fb__btn fb__btn--ghost fb__share">Share score</button>
+        </div>
+        <a class="fb__link" href="../#timeline" target="_top">See the full story →</a>
+      </div>
+    </div>
+
+    <!-- "Ad break": read the CV for 10 seconds, then carry on from where you crashed -->
+    <div class="fb__screen fb__screen--dim fb__screen--ad" id="fbAd" hidden>
+      <div class="fb__panel fb__panel--ad" role="dialog" aria-labelledby="fbAdTitle">
+        <div class="fb__ad-head">
+          <p class="fb__eyebrow" id="fbAdTitle">Ad break · a word from our sponsor (me)</p>
+          <span class="fb__ad-count" id="fbAdCount" aria-live="polite">10</span>
+        </div>
+        <div class="fb__ad-bar"><span id="fbAdBar"></span></div>
+        <article class="cv" tabindex="0" aria-label="Billy McCarthy's CV">
+          <header class="cv__head">
+            <h3>William (Billy) McCarthy</h3>
+            <p>Dublin · <a href="mailto:mccartwi@tcd.ie">mccartwi@tcd.ie</a></p>
+          </header>
+
+          <h4>Education</h4>
+          <div class="cv__item">
+            <div class="cv__row"><strong>Trinity College Dublin</strong><span>Graduating 2029</span></div>
+            <p class="cv__role">Maths and Economics (Single Honours Economics)</p>
+            <p><b>Current modules:</b> Economy of Ireland, Intermediate Economics, Emergence of Technologies, Mathematics and Statistics, Economic Issues, Ethics in Sport and Media</p>
+            <p><b>Societies:</b> Entrepreneurship Society, Consulting Society, Student Managed Fund, Cards Society</p>
+          </div>
+          <div class="cv__item">
+            <div class="cv__row"><strong>Blackrock College</strong><span>2020 to 2025</span></div>
+            <ul><li><b>Leaving Cert:</b> 613 points, 5 H1 + 1 H2 (99th percentile)</li></ul>
+          </div>
+
+          <h4>Experience</h4>
+          <div class="cv__item">
+            <div class="cv__row"><strong>Event Promotion</strong><span>Jun 2026 to present</span></div>
+            <p class="cv__role">Owner · Dublin</p>
+            <ul>
+              <li>Organise and market events under two names: Finalè and Langers Wednesdays</li>
+              <li>Hosted 6 events over the summer, 4 of them sold out</li>
+              <li>Manage finances and sponsors including X-Lite beverages, Jack Daniels, Skiddle and Velo</li>
+              <li>Book DJs through their booking managers and negotiate their fees</li>
+            </ul>
+          </div>
+          <div class="cv__item">
+            <div class="cv__row"><strong>Student Managed Fund, Trinity</strong><span>Jan 2026 to present</span></div>
+            <p class="cv__role">Quant Analyst</p>
+            <ul>
+              <li>Weekly sessions on how quant analysis works</li>
+              <li>Compete in weekly quant challenges</li>
+              <li>Learned the day-to-day work of a quant and how their systems operate</li>
+            </ul>
+          </div>
+          <div class="cv__item">
+            <div class="cv__row"><strong>Elphinstone Research Group</strong><span>Feb 2026 to present</span></div>
+            <p class="cv__role">M&amp;A Research · Dublin</p>
+            <ul>
+              <li>Research in the Consumer &amp; Retail and Energy &amp; Natural Resources sectors</li>
+              <li>Wrote two reports, on the L'Oréal merger and the Mitsubishi merger</li>
+              <li>Learned to research complex topics deeply while keeping the presentation clean and formal</li>
+            </ul>
+          </div>
+          <div class="cv__item">
+            <div class="cv__row"><strong>Trinity Entrepreneurship Society</strong><span>Sep 2025 to present</span></div>
+            <p class="cv__role">Head of the Venture Capital Investment Competition</p>
+          </div>
+          <div class="cv__item">
+            <div class="cv__row"><strong>Roots Health Food</strong><span>May 2023 to Sep 2026</span></div>
+            <p class="cv__role">Operations Manager · Dublin</p>
+            <ul>
+              <li>Managed staff, delivered product between shops, kept health and safety standards and settled supplier disputes</li>
+              <li>Ran the café while still in school, balancing it with schoolwork</li>
+              <li>Learned how to run a small business in an orderly, professional way</li>
+            </ul>
+          </div>
+
+          <h4>Achievements</h4>
+          <ul>
+            <li>Built an e-commerce beauty brand to over €20,000 in revenue within a month, using email and SMS flows, production lines and Meta ads</li>
+            <li>Created the hair product brand Prestige Hair and sold it to 3 local barbershops while in school</li>
+            <li>Raised over €2,000 for Mustard Seed Communities and travelled to Jamaica to help care for orphans with disabilities</li>
+            <li>Started a power washing business at 15 and got 3 clients on the first day</li>
+          </ul>
+        </article>
+        <div class="fb__actions">
+          <button class="fb__btn" id="fbAdGo" disabled>Continue in 10s</button>
+        </div>
+        <button class="fb__link fb__link-btn" id="fbAdQuit">No thanks, back</button>
+      </div>
+    </div>
+
+    <!-- Finished: flew through the door -->
+    <div class="fb__screen fb__screen--dim fb__screen--warm" id="fbFinish" hidden>
+      <div class="fb__panel" role="dialog" aria-labelledby="fbFinishTitle">
+        <p class="fb__eyebrow">You made it to now · Age <span id="fbFinishAge">20</span></p>
+        <h2 class="fb__h2" id="fbFinishTitle">Let's <span>talk</span>.</h2>
+        <p class="fb__lead">That's my whole story so far, all <span id="fbFinishCount">0</span> milestones. Here's where to find me.</p>
+        <div class="fb__contact" id="fbContact"></div>
+        <div class="fb__actions">
+          <button class="fb__btn fb__btn--ghost" id="fbAgain">Play again</button>
+          <button class="fb__btn fb__btn--ghost fb__share">Share score</button>
+        </div>
+        <a class="fb__link" href="../#now" target="_top">Go to my contact section →</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="../data.js"></script>
+  <script src="milestones.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

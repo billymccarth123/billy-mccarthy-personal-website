@@ -18,6 +18,7 @@
   <header class="nav" id="top">
     <a class="nav__mark" href="#top" aria-label="Back to top">B<i>.</i>McC</a>
     <nav class="nav__links caps" aria-label="Sections">
+      <a class="wipe" href="#play">Play my life</a>
       <a class="wipe" href="#specs">Specifications</a>
       <a class="wipe" href="#timeline">The Collection</a>
       <a class="wipe" href="#now">Latest Release</a>
@@ -43,6 +44,23 @@
           <span class="arrow" aria-hidden="true">↓</span>
         </a>
       </div>
+    </section>
+
+    <section class="play" id="play" aria-labelledby="play-title">
+      <div class="play__copy">
+        <p class="caps play__over">The interactive edition</p>
+        <h2 class="play__title" id="play-title">Play <em>my life</em></h2>
+        <p class="play__lead">Start outside the hospital in Dublin and fly through every milestone on this page, in order. Your age goes up with each one you pass. Get through the door at the end and you'll find my contact details.</p>
+        <a class="btn solid" href="flappy/">
+          <span class="btn__text"><span>Play now</span><span aria-hidden="true">Play now</span></span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <p class="play__keys caps">Space, click or tap to fly</p>
+      </div>
+      <a class="play__frame" href="flappy/" aria-label="Play my life: open the game">
+        <iframe id="playPreview" data-src="flappy/?preview" title="Game preview" tabindex="-1" aria-hidden="true" loading="lazy"></iframe>
+        <span class="play__cta caps"><span class="play__dot" aria-hidden="true"></span>Tap to play</span>
+      </a>
     </section>
 
     <section class="specs" id="specs" aria-labelledby="specs-title">

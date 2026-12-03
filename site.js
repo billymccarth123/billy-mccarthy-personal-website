@@ -301,6 +301,20 @@
   addEventListener("resize", onScroll);
   onScroll();
 
+  /* ---------------------------------------------------------- play my life preview */
+  (function playPreview() {
+    const frame = $("#playPreview");
+    if (!frame) return;
+    const send = (msg) => { try { frame.contentWindow && frame.contentWindow.postMessage({ flappy: msg }, "*"); } catch (e) { /* ignore */ } };
+    let visible = false;
+    frame.addEventListener("load", () => send(visible ? "show" : "hide"));
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible && !frame.src) frame.src = frame.dataset.src;   // load only when it's near
+      send(visible ? "show" : "hide");
+    }, { rootMargin: "200px 0px" }).observe(frame);
+  })();
+
   /* ---------------------------------------------------------- skip / back */
   const smoothTo = (target, duration) => {
     if (reduced) { scrollTo(0, target); return; }
